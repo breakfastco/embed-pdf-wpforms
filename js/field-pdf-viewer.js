@@ -139,7 +139,7 @@
 			}
 			// Display an error on the front-end.
 
-			const el = document.querySelector('#wpforms-' + formId + '-field_' + fieldId + '.wpforms-container-pdf-viewer');
+			const el = document.querySelector('#wpforms-' + formId + '-field_' + fieldId + '-container');
 			if ( el && error.message ) {
 				const { __ } = wp.i18n;
 				var msg = '<p><b>' + __( 'PDF Viewer Error:', 'embed-pdf-wpforms' ) + '</b> ' + error.message;
