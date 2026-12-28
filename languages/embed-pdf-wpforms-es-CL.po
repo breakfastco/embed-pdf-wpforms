@@ -11,6 +11,23 @@ msgstr ""
 "Language: es_CL\n"
 "Project-Id-Version: Plugins - Embed PDF for WPForms - Stable (latest release)\n"
 
+#: includes/class-wpforms-field-pdf-viewer.php:143
+#: includes/class-wpforms-field-pdf-viewer.php:157
+msgid "The download failed"
+msgstr "La descarga falló"
+
+#: includes/class-wpforms-field-pdf-viewer.php:459
+msgid "Show all pages"
+msgstr "Mostrar todas las páginas"
+
+#: includes/class-wpforms-field-pdf-viewer.php:460
+msgid "Stacks pages vertically instead of showing one at a time."
+msgstr "Apila las páginas verticalmente en lugar de mostrar una a la vez."
+
+#: includes/class-wpforms-field-pdf-viewer.php:589
+msgid "Pages:"
+msgstr "Páginas:"
+
 #: js/form-editor.js:108
 msgid "Load"
 msgstr "Cargar"
@@ -35,101 +52,110 @@ msgstr "Aprende más sobre CORS →"
 msgid "Only PDFs hosted by this website and other websites listing this website in a CORS header ‘Access-Control-Allow-Origin’ can load in the viewer."
 msgstr "Sólo los PDF alojados en este sitio web y otros sitios web que incluyan este sitio web en un header CORS 'Access-Control-Allow-Origin' pueden cargarse."
 
-#: js/form-editor.js:69 js/form-editor.js:142
+#: js/form-editor.js:69
+#: js/form-editor.js:142
 msgid "Please enter a valid URL."
 msgstr "Por favor introduce una URL válida."
 
-#: js/field-pdf-viewer.js:97
+#: js/field-pdf-viewer.js:151
 msgid "Troubleshooting →"
 msgstr "Reportar un problema →"
 
-#: js/field-pdf-viewer.js:95
+#: js/field-pdf-viewer.js:149
 msgid "PDF Viewer Error:"
 msgstr "Error de Visor PDF:"
 
-#: includes/class-wpforms-field-pdf-viewer.php:470
+#: includes/class-wpforms-field-pdf-viewer.php:616
 msgid "Zoom In"
 msgstr "Ampliar"
 
-#: includes/class-wpforms-field-pdf-viewer.php:469
+#: includes/class-wpforms-field-pdf-viewer.php:615
 msgid "Zoom Out"
 msgstr "Reducir"
 
-#: includes/class-wpforms-field-pdf-viewer.php:468
+#: includes/class-wpforms-field-pdf-viewer.php:598
 msgid "Page:"
 msgstr "Página:"
 
-#: includes/class-wpforms-field-pdf-viewer.php:467
+#: includes/class-wpforms-field-pdf-viewer.php:597
 msgid "Next"
 msgstr "Siguiente"
 
-#: includes/class-wpforms-field-pdf-viewer.php:466
+#: includes/class-wpforms-field-pdf-viewer.php:596
 msgid "Previous"
 msgstr "Anterior"
 
 #. translators: 1: field ID, 2: form ID.
-#: includes/class-wpforms-field-pdf-viewer.php:436
+#: includes/class-wpforms-field-pdf-viewer.php:564
+#, php-format
 msgid "No PDF to load into field %1$s on form %2$s"
 msgstr "Ningún PDF para cargar en el campo %1$s en el formulario %2$s"
 
-#: includes/class-wpforms-field-pdf-viewer.php:407
+#: includes/class-wpforms-field-pdf-viewer.php:535
 msgid "Contents of this field are not displayed in the form builder preview."
 msgstr "El contenido de este campo no se muestra en la vista previa del generador de formularios."
 
-#: includes/class-wpforms-field-pdf-viewer.php:320
-#: includes/class-wpforms-field-pdf-viewer.php:340
+#: includes/class-wpforms-field-pdf-viewer.php:427
+#: includes/class-wpforms-field-pdf-viewer.php:447
 msgid "Loading too small to read? Increase this value to zoom in."
 msgstr "¿Demasiada pequeña para leerla? Aumente este valor para ampliar."
 
-#: includes/class-wpforms-field-pdf-viewer.php:319
+#: includes/class-wpforms-field-pdf-viewer.php:426
 msgid "Initial Scale"
 msgstr "Escala Inicial"
 
-#: includes/class-wpforms-field-pdf-viewer.php:306 js/form-editor.js:106
+#: includes/class-wpforms-field-pdf-viewer.php:413
+#: js/form-editor.js:106
 msgid "Choose PDF"
 msgstr "Seleccionar PDF"
 
-#: includes/class-wpforms-field-pdf-viewer.php:285
+#: includes/class-wpforms-field-pdf-viewer.php:392
 msgid "Enter the URL of the PDF to load into the viewer."
 msgstr "Introduce la URL del PDF para cargarlo en el visor."
 
-#: includes/class-wpforms-field-pdf-viewer.php:284
+#: includes/class-wpforms-field-pdf-viewer.php:391
 msgid "PDF"
 msgstr "PDF"
 
 #. translators: 1. An external URL.
-#: includes/class-wpforms-field-pdf-viewer.php:99
+#: includes/class-wpforms-field-pdf-viewer.php:192
+#, php-format
 msgid "Downloaded from %s by Embed PDF for WPForms"
 msgstr "Descargado de %s por Integrador PDF para WPForms"
 
 #. translators: 1. An error message.
-#: includes/class-wpforms-field-pdf-viewer.php:75
+#: includes/class-wpforms-field-pdf-viewer.php:168
+#, php-format
 msgid "The download failed with error \"%s\""
 msgstr "La descarga falló con el error \"%s\""
 
-#: includes/class-wpforms-field-pdf-viewer.php:33
-#: includes/class-wpforms-field-pdf-viewer.php:399
-#: includes/class-wpforms-field-pdf-viewer.php:402
+#: includes/class-wpforms-field-pdf-viewer.php:527
+#: includes/class-wpforms-field-pdf-viewer.php:530
 msgid "PDF Viewer"
 msgstr "Visor PDF"
 
 #. Author URI of the plugin
+#: embed-pdf-wpforms.php:7
 msgid "https://breakfastco.xyz"
 msgstr "https://breakfastco.xyz"
 
 #. Author of the plugin
+#: embed-pdf-wpforms.php:6
 msgid "Breakfast"
 msgstr "Breakfast"
 
 #. Description of the plugin
+#: embed-pdf-wpforms.php:5
 msgid "Add-on for WPForms. Provides a PDF Viewer field."
 msgstr "Add-on para WPForms. Proporciona un campo de Visor PDF."
 
 #. Plugin URI of the plugin
+#: embed-pdf-wpforms.php:4
 msgid "https://breakfastco.xyz/embed-pdf-wpforms/"
 msgstr "https://breakfastco.xyz/embed-pdf-wpforms/"
 
 #. Plugin Name of the plugin
-#: includes/class-wpforms-field-pdf-viewer.php:438
+#: embed-pdf-wpforms.php:3
+#: includes/class-wpforms-field-pdf-viewer.php:566
 msgid "Embed PDF for WPForms"
 msgstr "Integrador PDF para WPForms"
