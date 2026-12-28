@@ -257,6 +257,7 @@ if ( class_exists( 'WPForms_Field' ) ) {
 				EMBED_PDF_WPFORMS_VERSION,
 				true
 			);
+			wp_set_script_translations( $handle, 'embed-pdf-wpforms' );
 			wp_add_inline_script(
 				$handle,
 				'const epdf_wf_pdf_viewer_strings = ' . wp_json_encode(
@@ -277,6 +278,7 @@ if ( class_exists( 'WPForms_Field' ) ) {
 				EMBED_PDF_WPFORMS_VERSION,
 				true
 			);
+			wp_set_script_translations( $handle, 'embed-pdf-wpforms' );
 			wp_add_inline_script(
 				$handle,
 				'const epdf_wf_form_editor_strings = ' . wp_json_encode(
