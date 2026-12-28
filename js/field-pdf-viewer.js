@@ -149,7 +149,7 @@
 				const { __ } = wp.i18n;
 				var msg = '<p><b>' + __( 'PDF Viewer Error:', 'embed-pdf-wpforms' ) + '</b> ' + error.message;
 				if ( epdf_wf_pdfjs_strings.is_user_logged_in ) {
-					msg += ' <a href="https://breakfastco.xyz/embed-pdf-for-wpforms/#troubleshooting">' + __( 'Troubleshooting →', 'embed-pdf-wpforms' ) + '</a>';
+					msg += ' <a href="https://breakfastco.xyz/embed-pdf-wpforms/#troubleshooting">' + __( 'Troubleshooting →', 'embed-pdf-wpforms' ) + '</a>';
 				}
 				msg += '</p>';
 				// Don't rewrite innerHTML, that replaces the canvas with a new one.

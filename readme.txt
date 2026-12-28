@@ -28,7 +28,7 @@ Embed PDF for WPForms provides a PDF Viewer field type. Include PDF files in for
 
 = Demo =
 
-[https://breakfastco.xyz/embed-pdf-for-wpforms/](https://breakfastco.xyz/embed-pdf-for-wpforms/)
+[https://breakfastco.xyz/embed-pdf-wpforms/](https://breakfastco.xyz/embed-pdf-wpforms/)
 
 Have an idea for a new feature? Please create an Issue on Github or Support Topic on wordpress.org.
 
