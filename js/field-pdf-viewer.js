@@ -6,12 +6,6 @@
 		maybeObserveBlockEditor();
 	});
 
-	// If the module finished before this classic script registered its listener.
-	if ( 'undefined' !== typeof pdfjsLib ) {
-		initViewers();
-		maybeObserveBlockEditor();
-	}
-
 	/**
 	 * Private Members
 	 *
@@ -497,6 +491,13 @@
 		// Dispatch an event about the new scale value.
 		const event = new CustomEvent( 'epdf_scale_value', { detail: newScale });
 		window.dispatchEvent(event);
+	}
+
+	// If the module finished before this classic script registered its listener.
+	// Runs last because it needs the members defined above.
+	if ( 'undefined' !== typeof pdfjsLib ) {
+		initViewers();
+		maybeObserveBlockEditor();
 	}
 
 }( window.epdfWf = window.epdfWf || {} ));
