@@ -54,6 +54,54 @@ if ( class_exists( 'WPForms_Field' ) ) {
 
 			// pdf.js ships as ESM; force type="module" on its script tag.
 			add_filter( 'script_loader_tag', array( $this, 'script_loader_tag_module' ), 10, 3 );
+
+			// Load the viewer in the block editor, including its iframe.
+			add_action( 'enqueue_block_assets', array( $this, 'enqueue_block_editor_viewer' ) );
+		}
+
+		/**
+		 * Enqueues the viewer scripts and styles in the block editor so PDFs
+		 * load in WPForms block previews. Scripts enqueued on this hook also
+		 * run inside the editor's iframe, where the previews are.
+		 *
+		 * @return void
+		 */
+		public function enqueue_block_editor_viewer() {
+			// This hook also fires on the front end, where load_js() enqueues.
+			if ( ! $this->is_block_editor_page() || ! $this->has_viewer_field() ) {
+				return;
+			}
+			$this->assets_register();
+			wp_enqueue_style( 'wpforms-embed-pdf' );
+			wp_enqueue_script( 'epdf_wf_pdf_viewer' );
+		}
+
+		/**
+		 * Is this a dashboard page that contains the block editor?
+		 *
+		 * @return bool
+		 */
+		protected function is_block_editor_page() {
+			if ( ! is_admin() || ! function_exists( 'get_current_screen' ) ) {
+				return false;
+			}
+			$screen = get_current_screen();
+			return is_callable( array( $screen, 'is_block_editor' ) ) && $screen->is_block_editor();
+		}
+
+		/**
+		 * Does any form contain a PDF Viewer field?
+		 *
+		 * @return bool
+		 */
+		protected function has_viewer_field() {
+			$forms = wpforms()->get( 'form' )->get();
+			foreach ( is_array( $forms ) ? $forms : array() as $form ) {
+				if ( wpforms_has_field_type( $this->type, wpforms_decode( $form->post_content ) ) ) {
+					return true;
+				}
+			}
+			return false;
 		}
 
 		/**
@@ -161,6 +209,11 @@ if ( class_exists( 'WPForms_Field' ) ) {
 		 * @return void
 		 */
 		public function assets_register() {
+			// The block editor can call this twice. Avoid adding inline scripts twice.
+			if ( wp_script_is( 'epdf_wf_pdf_viewer', 'registered' ) ) {
+				return;
+			}
+
 			/*
 			 * js/pdfjs-bootstrap.js
 			 * js/pdfjs/pdf.min.js
@@ -208,7 +261,8 @@ if ( class_exists( 'WPForms_Field' ) ) {
 				$handle,
 				'const epdf_wf_pdf_viewer_strings = ' . wp_json_encode(
 					array(
-						'script_debug' => defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG,
+						'script_debug'    => defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG,
+						'is_block_editor' => $this->is_block_editor_page(),
 					)
 				),
 				'before'
