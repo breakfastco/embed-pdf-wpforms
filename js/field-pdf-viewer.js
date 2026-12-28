@@ -20,6 +20,8 @@
 	 */
 	var pdfDocs = {};
 	var pdfLoadingTasks = {};
+	// Matches only this plugin's viewers. Embed PDF for Gravity Forms uses the same classes.
+	const viewerSelector = '.epdf-container canvas.epdf[id^="wpforms-"]';
 	// Viewers showing all pages, see showAllPages().
 	var pdfStacks = {};
 
@@ -28,7 +30,7 @@
 	 */
 
 	function initViewers() {
-		document.querySelectorAll( '.epdf-container canvas.epdf' ).forEach( function( el ) {
+		document.querySelectorAll( viewerSelector ).forEach( function( el ) {
 			loadPreview( el.dataset.field, el.dataset.form );
 		});
 	}
@@ -45,9 +47,9 @@
 			return;
 		}
 		// Each canvas is loaded once. Rendering also changes the document.
-		var seen = new WeakSet( document.querySelectorAll( '.epdf-container canvas.epdf' ) );
+		var seen = new WeakSet( document.querySelectorAll( viewerSelector ) );
 		new MutationObserver( function() {
-			document.querySelectorAll( '.epdf-container canvas.epdf' ).forEach( function( el ) {
+			document.querySelectorAll( viewerSelector ).forEach( function( el ) {
 				if ( seen.has( el ) ) {
 					return;
 				}
