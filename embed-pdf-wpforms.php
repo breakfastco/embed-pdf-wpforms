@@ -54,17 +54,3 @@ if ( ! function_exists( 'embed_pdf_wpforms_init' ) ) {
 		return $allowed_form_fields;
 	}
 }
-
-if ( ! function_exists( 'embed_pdf_wpforms_load_textdomain' ) ) {
-	// Add compatibility with language packs.
-	add_action( 'init', 'embed_pdf_wpforms_load_textdomain' );
-
-	/**
-	 * Loads translated strings.
-	 *
-	 * @return void
-	 */
-	function embed_pdf_wpforms_load_textdomain() {
-		load_plugin_textdomain( 'embed-pdf-wpforms', false, dirname( EMBED_PDF_WPFORMS_PATH ) . '/languages' );
-	}
-}
