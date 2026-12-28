@@ -16,15 +16,15 @@ msgstr ""
 msgid "The download failed"
 msgstr "The download failed"
 
-#: includes/class-wpforms-field-pdf-viewer.php:459
+#: includes/class-wpforms-field-pdf-viewer.php:461
 msgid "Show all pages"
 msgstr "Show all pages"
 
-#: includes/class-wpforms-field-pdf-viewer.php:460
+#: includes/class-wpforms-field-pdf-viewer.php:462
 msgid "Stacks pages vertically instead of showing one at a time."
 msgstr "Stacks pages vertically instead of showing one at a time."
 
-#: includes/class-wpforms-field-pdf-viewer.php:589
+#: includes/class-wpforms-field-pdf-viewer.php:591
 msgid "Pages:"
 msgstr "Pages:"
 
@@ -65,55 +65,55 @@ msgstr "Troubleshooting →"
 msgid "PDF Viewer Error:"
 msgstr "PDF Viewer Error:"
 
-#: includes/class-wpforms-field-pdf-viewer.php:616
+#: includes/class-wpforms-field-pdf-viewer.php:618
 msgid "Zoom In"
 msgstr "Zoom In"
 
-#: includes/class-wpforms-field-pdf-viewer.php:615
+#: includes/class-wpforms-field-pdf-viewer.php:617
 msgid "Zoom Out"
 msgstr "Zoom Out"
 
-#: includes/class-wpforms-field-pdf-viewer.php:598
+#: includes/class-wpforms-field-pdf-viewer.php:600
 msgid "Page:"
 msgstr "Page:"
 
-#: includes/class-wpforms-field-pdf-viewer.php:597
+#: includes/class-wpforms-field-pdf-viewer.php:599
 msgid "Next"
 msgstr "Next"
 
-#: includes/class-wpforms-field-pdf-viewer.php:596
+#: includes/class-wpforms-field-pdf-viewer.php:598
 msgid "Previous"
 msgstr "Previous"
 
 #. translators: 1: field ID, 2: form ID.
-#: includes/class-wpforms-field-pdf-viewer.php:564
+#: includes/class-wpforms-field-pdf-viewer.php:566
 #, php-format
 msgid "No PDF to load into field %1$s on form %2$s"
 msgstr "No PDF to load into field %1$s on form %2$s"
 
-#: includes/class-wpforms-field-pdf-viewer.php:535
+#: includes/class-wpforms-field-pdf-viewer.php:537
 msgid "Contents of this field are not displayed in the form builder preview."
 msgstr "Contents of this field are not displayed in the form builder preview."
 
-#: includes/class-wpforms-field-pdf-viewer.php:427
-#: includes/class-wpforms-field-pdf-viewer.php:447
+#: includes/class-wpforms-field-pdf-viewer.php:429
+#: includes/class-wpforms-field-pdf-viewer.php:449
 msgid "Loading too small to read? Increase this value to zoom in."
 msgstr "Loading too small to read? Increase this value to zoom in."
 
-#: includes/class-wpforms-field-pdf-viewer.php:426
+#: includes/class-wpforms-field-pdf-viewer.php:428
 msgid "Initial Scale"
 msgstr "Initial Scale"
 
-#: includes/class-wpforms-field-pdf-viewer.php:413
+#: includes/class-wpforms-field-pdf-viewer.php:415
 #: js/form-editor.js:106
 msgid "Choose PDF"
 msgstr "Choose PDF"
 
-#: includes/class-wpforms-field-pdf-viewer.php:392
+#: includes/class-wpforms-field-pdf-viewer.php:394
 msgid "Enter the URL of the PDF to load into the viewer."
 msgstr "Enter the URL of the PDF to load into the viewer."
 
-#: includes/class-wpforms-field-pdf-viewer.php:391
+#: includes/class-wpforms-field-pdf-viewer.php:393
 msgid "PDF"
 msgstr "PDF"
 
@@ -129,8 +129,8 @@ msgstr "Downloaded from %s by Embed PDF for WPForms"
 msgid "The download failed with error \"%s\""
 msgstr "The download failed with error \"%s\""
 
-#: includes/class-wpforms-field-pdf-viewer.php:527
-#: includes/class-wpforms-field-pdf-viewer.php:530
+#: includes/class-wpforms-field-pdf-viewer.php:529
+#: includes/class-wpforms-field-pdf-viewer.php:532
 msgid "PDF Viewer"
 msgstr "PDF Viewer"
 
@@ -156,6 +156,6 @@ msgstr "https://breakfastco.xyz/embed-pdf-wpforms/"
 
 #. Plugin Name of the plugin
 #: embed-pdf-wpforms.php:3
-#: includes/class-wpforms-field-pdf-viewer.php:566
+#: includes/class-wpforms-field-pdf-viewer.php:568
 msgid "Embed PDF for WPForms"
 msgstr "Embed PDF for WPForms"
