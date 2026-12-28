@@ -69,6 +69,7 @@ Please create an [Issue on Github](https://github.com/breakfastco/embed-pdf-wpfo
 * [Fixed] Fixes viewers on pages containing two or more forms when the PDF Viewer fields have the same field ID.
 * [Fixed] Shows an error message in the form when a PDF fails to load.
 * [Fixed] Fixes a fatal error when the Initial Scale setting is empty.
+* [Fixed] Renames the JavaScript event sent when zooming out from epdf_scale_value to epdf_wf_scale_value to match zooming in.
 * [Fixed] Fixes viewers not loading when pdf.js finishes loading before the viewer script.
 * [Fixed] Stops this plugin from trying to load viewers that belong to Embed PDF for Gravity Forms when both are active.
 * [Changed] Updates the translation files.

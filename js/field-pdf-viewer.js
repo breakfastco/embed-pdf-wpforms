@@ -489,7 +489,7 @@
 		renderScale( epdfInstance );
 
 		// Dispatch an event about the new scale value.
-		const event = new CustomEvent( 'epdf_scale_value', { detail: newScale });
+		const event = new CustomEvent( 'epdf_wf_scale_value', { detail: newScale });
 		window.dispatchEvent(event);
 	}
 
