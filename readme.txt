@@ -3,9 +3,9 @@
 Contributors: salzano
 Tags: wpforms, wp forms, pdf, inkless
 Requires at least: 4.0
-Tested up to: 7.0.2
+Tested up to: 7.1.4
 Requires PHP: 5.6
-Stable tag: 1.1.7
+Stable tag: 1.2.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
  
@@ -22,6 +22,8 @@ Embed PDF for WPForms provides a PDF Viewer field type. Include PDF files in for
 * Choose PDF from Media Library or provide local URL
 * Set default zoom level
 * Supports multi-page PDFs
+* Show one page at a time or all pages stacked vertically
+* Previews PDFs in the block editor
 * Supports Dynamic Population
 
 = Demo =
@@ -60,6 +62,17 @@ Please create an [Issue on Github](https://github.com/breakfastco/embed-pdf-wpfo
 
 
 == Changelog ==
+
+= 1.2.0 =
+* [Added] Adds a "Show all pages" setting to the PDF Viewer field. Stacks all pages vertically and replaces the previous and next buttons with a page count. Off by default.
+* [Fixed] Loads PDFs in the block editor when a WPForms block contains a PDF Viewer field.
+* [Fixed] Fixes viewers on pages containing two or more forms when the PDF Viewer fields have the same field ID.
+* [Fixed] Shows an error message in the form when a PDF fails to load.
+* [Fixed] Fixes a fatal error when the Initial Scale setting is empty.
+* [Fixed] Fixes viewers not loading when pdf.js finishes loading before the viewer script.
+* [Fixed] Stops this plugin from trying to load viewers that belong to Embed PDF for Gravity Forms when both are active.
+* [Changed] Updates the translation files.
+* [Changed] Bumps tested up to version to 7.1.4.
 
 = 1.1.7 =
 * [Fixed] Updates pdf.js to 6.2.108.
@@ -105,6 +118,9 @@ Please create an [Issue on Github](https://github.com/breakfastco/embed-pdf-wpfo
 
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds a setting to show all pages of a PDF stacked vertically. Fixes viewers in the block editor and on pages with more than one form. Bumps tested up to version to 7.1.4.
 
 = 1.1.7 =
 Upgrades pdf.js to address 6.2.108. Bumps tested up to version to 7.0.2.
