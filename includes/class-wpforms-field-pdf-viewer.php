@@ -449,6 +449,27 @@ if ( class_exists( 'WPForms_Field' ) ) {
 			);
 			// Initial Scale end.
 
+			// Show all pages.
+			$fld = $this->field_element(
+				'toggle',
+				$field,
+				array(
+					'slug'    => 'show_all_pages',
+					'value'   => ! empty( $field['show_all_pages'] ) ? '1' : '0',
+					'desc'    => esc_html__( 'Show all pages', 'embed-pdf-wpforms' ),
+					'tooltip' => esc_html__( 'Stacks pages vertically instead of showing one at a time.', 'embed-pdf-wpforms' ),
+				),
+				false
+			);
+			$this->field_element(
+				'row',
+				$field,
+				array(
+					'slug'    => 'show_all_pages',
+					'content' => $fld,
+				)
+			);
+
 			// Required toggle.
 			$this->field_option( 'required', $field );
 
@@ -559,29 +580,49 @@ if ( class_exists( 'WPForms_Field' ) ) {
 			$primary['atts']['name']  = sprintf( 'wpforms[fields][%s]', $field_id );
 			$primary['atts']['value'] = $url;
 
+			$show_all_pages = ! empty( $field['show_all_pages'] );
+			if ( $show_all_pages ) {
+				// Every page is visible, so there is nothing to page through.
+				$paging = sprintf(
+					'<span class="paging">%2$s <span id="%1$s_page_count"></span></span> ',
+					esc_attr( $canvas_id ),
+					esc_html__( 'Pages:', 'embed-pdf-wpforms' )
+				);
+			} else {
+				$paging = sprintf(
+					'<span class="page"><button type="button" class="epdf-button" onclick="return false" id="%1$s_prev" data-field="%5$s" data-form="%6$s" title="%2$s">%2$s</button> <button type="button" class="epdf-button" onclick="return false" id="%1$s_next" data-field="%5$s" data-form="%6$s" title="%3$s">%3$s</button></span> '
+						. '<span class="paging">%4$s <span id="%1$s_page_num"></span> / <span id="%1$s_page_count"></span></span> ',
+					/* 1 */ esc_attr( $canvas_id ),
+					/* 2 */ esc_html__( 'Previous', 'embed-pdf-wpforms' ),
+					/* 3 */ esc_html__( 'Next', 'embed-pdf-wpforms' ),
+					/* 4 */ esc_html__( 'Page:', 'embed-pdf-wpforms' ),
+					/* 5 */ esc_attr( $field_id ),
+					/* 6 */ esc_attr( $form_id )
+				);
+			}
+
 			printf(
 				'<div class="epdf-controls-container">'
 					// Paging controls.
-					. '<span class="page"><button type="button" class="epdf-button" onclick="return false" id="%1$s_prev" data-field="%7$s" data-form="%9$s" title="%2$s">%2$s</button> <button type="button" class="epdf-button" onclick="return false" id="%1$s_next" data-field="%7$s" data-form="%9$s" title="%3$s">%3$s</button></span> '
-					. '<span class="paging">%4$s <span id="%1$s_page_num"></span> / <span id="%1$s_page_count"></span></span> '
+					. '%2$s'
 					// Zoom controls.
-					. '<span class="zoom"><button type="button" class="epdf-button" onclick="return false" id="%1$s_zoom_out" data-field="%7$s" data-form="%9$s" title="%5$s">%5$s</button> <button type="button" class="epdf-button" onclick="return false" id="%1$s_zoom_in" data-field="%7$s" data-form="%9$s" title="%6$s">%6$s</button></span>'
+					. '<span class="zoom"><button type="button" class="epdf-button" onclick="return false" id="%1$s_zoom_out" data-field="%5$s" data-form="%7$s" title="%3$s">%3$s</button> <button type="button" class="epdf-button" onclick="return false" id="%1$s_zoom_in" data-field="%5$s" data-form="%7$s" title="%4$s">%4$s</button></span>'
 					. '</div>'
-					. '<div class="epdf-container"><canvas id="%1$s" class="epdf" data-initial-scale="%8$s" data-page-num="1" data-page-pending="" data-rendering="false" data-field="%7$s" data-form="%9$s"></canvas></div>'
-					. '<input id="%10$s" type="%11$s" name="%12$s" value="%13$s" />',
+					. '<div class="epdf-container%12$s"><canvas id="%1$s" class="epdf" data-initial-scale="%6$s" data-page-num="1" data-page-pending="" data-rendering="false" data-field="%5$s" data-form="%7$s"%13$s></canvas></div>'
+					. '<input id="%8$s" type="%9$s" name="%10$s" value="%11$s" />',
 				/* 1 */ esc_attr( $canvas_id ),
-				/* 2 */ esc_html__( 'Previous', 'embed-pdf-wpforms' ),
-				/* 3 */ esc_html__( 'Next', 'embed-pdf-wpforms' ),
-				/* 4 */ esc_html__( 'Page:', 'embed-pdf-wpforms' ),
-				/* 5 */ esc_html__( 'Zoom Out', 'embed-pdf-wpforms' ),
-				/* 6 */ esc_html__( 'Zoom In', 'embed-pdf-wpforms' ),
-				/* 7 */ esc_attr( $field_id ),
-				/* 8 */ esc_attr( $initial_scale ),
-				/* 9 */ esc_attr( $form_id ),
-				/*10 */ esc_attr( $primary['id'] ),
-				/*11 */ esc_attr( $primary['atts']['type'] ),
-				/*12 */ esc_attr( $primary['atts']['name'] ),
-				/*13 */ esc_attr( $primary['atts']['value'] ),
+				/* 2 */ $paging,
+				/* 3 */ esc_html__( 'Zoom Out', 'embed-pdf-wpforms' ),
+				/* 4 */ esc_html__( 'Zoom In', 'embed-pdf-wpforms' ),
+				/* 5 */ esc_attr( $field_id ),
+				/* 6 */ esc_attr( $initial_scale ),
+				/* 7 */ esc_attr( $form_id ),
+				/* 8 */ esc_attr( $primary['id'] ),
+				/* 9 */ esc_attr( $primary['atts']['type'] ),
+				/*10 */ esc_attr( $primary['atts']['name'] ),
+				/*11 */ esc_attr( $primary['atts']['value'] ),
+				/*12 */ $show_all_pages ? ' epdf-stacked' : '',
+				/*13 */ $show_all_pages ? ' data-show-all-pages="true"' : ''
 			);
 		}
 

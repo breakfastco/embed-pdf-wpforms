@@ -16,6 +16,15 @@ div.wpforms-container-full .wpforms-field.wpforms-field-pdf_viewer{
 	border: 1px solid #e6e6e6;
 }
 
+/* Viewers showing all pages */
+.epdf-stacked canvas{
+	display: block;
+	border: 1px solid #e6e6e6;
+}
+.epdf-stacked canvas + canvas{
+	margin-top: 1em;
+}
+
 /*
  * Mimic WPForms .wpforms-page-button styles without using that class.
  * Using wpforms-page-button would bind WPForms pagebreak navigation JS to these controls.
