@@ -532,7 +532,7 @@ if ( class_exists( 'WPForms_Field' ) ) {
 			$field_id      = $field['id'];
 			$form_id       = $form_data['id'];
 			$canvas_id     = sprintf( 'wpforms-%s-canvas_%s', $form_id, $field_id );
-			$initial_scale = empty( $field['initial_scale'] ) ? DEFAULT_SCALE_VALUE : $field['initial_scale'];
+			$initial_scale = empty( $field['initial_scale'] ) ? self::DEFAULT_SCALE_VALUE : $field['initial_scale'];
 			$url           = $this->get_url( $field, $form_id );
 
 			// Do we even have a PDF?
